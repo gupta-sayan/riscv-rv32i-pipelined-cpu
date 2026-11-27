@@ -1,0 +1,33 @@
+// all rv32i_core_top pins in one bundle.
+
+interface cpu_if(input logic clk);
+	logic rst;
+	//instruction memory
+	logic [31:0] imem_addr;
+	logic imem_en;
+	logic [31:0] imem_rdata;
+	//data memory
+	logic [31:0] dmem_addr;
+	logic dmem_re;
+	logic dmem_we;
+	logic [3:0]  dmem_wmask;
+	logic [31:0] dmem_wdata;
+	logic [31:0] dmem_rdata;
+	//terminal diagnostics
+	logic halted;
+	logic [31:0] fault_pc;
+	logic [3:0] fault_cause;
+	//retirement trace
+	logic retire_valid;
+	logic [31:0] retire_pc;
+	logic [31:0] retire_instr;
+	logic [4:0] retire_rd;
+	logic retire_rd_we;
+	logic [31:0] retire_rd_data;
+	logic retire_mem_valid;
+	logic retire_mem_write;
+	logic [31:0] retire_mem_addr;
+	logic [3:0]  retire_mem_wmask;
+	logic [31:0] retire_mem_wdata;
+	logic [31:0] retire_mem_rdata;
+endinterface
