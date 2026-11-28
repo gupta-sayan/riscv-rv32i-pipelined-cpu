@@ -36,4 +36,15 @@ interface cpu_if(input logic clk);
 		input imem_addr;
 		output imem_rdata;
 	endclocking
+	
+	//DMEM gaent
+	clocking  dmem_cb @(posedge clk);
+		input dmem_re;
+		input dmem_we;
+		input dmem_addr;
+		input dmem_wmask;
+		input dmem_wdata;
+
+		output dmem_rdata;
+	endclocking
 endinterface

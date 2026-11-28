@@ -40,8 +40,6 @@ module tb_top;
 		.retire_mem_rdata(vif.retire_mem_rdata)
 	);
 
-	assign vif.dmem_rdata = 32'h0;
-
 	initial begin
 		uvm_config_db#(virtual cpu_if)::set(null, "uvm_test_top*", "vif", vif); //test all below it 
 		run_test();
