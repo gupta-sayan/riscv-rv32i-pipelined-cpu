@@ -40,7 +40,6 @@ module tb_top;
 		.retire_mem_rdata(vif.retire_mem_rdata)
 	);
 
-	assign vif.imem_rdata = 32'h0000_0013;
 	assign vif.dmem_rdata = 32'h0;
 
 	initial begin

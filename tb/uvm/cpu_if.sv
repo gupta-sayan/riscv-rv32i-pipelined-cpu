@@ -30,4 +30,10 @@ interface cpu_if(input logic clk);
 	logic [3:0]  retire_mem_wmask;
 	logic [31:0] retire_mem_wdata;
 	logic [31:0] retire_mem_rdata;
+
+	clocking imem_cb @(posedge clk);
+		input imem_en;
+		input imem_addr;
+		output imem_rdata;
+	endclocking
 endinterface
