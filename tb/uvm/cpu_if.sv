@@ -47,4 +47,24 @@ interface cpu_if(input logic clk);
 
 		output dmem_rdata;
 	endclocking
+
+	//monitor's view
+	clocking mon_cb @(posedge clk);
+		input retire_valid;
+		input retire_pc;
+		input retire_instr;
+		input retire_rd;
+		input retire_rd_we;
+		input retire_rd_data;
+		input retire_mem_valid;
+		input retire_mem_write;
+		input retire_mem_addr;
+		input retire_mem_wmask;
+		input retire_mem_wdata;
+		input retire_mem_rdata;
+	endclocking
+
 endinterface
+
+
+

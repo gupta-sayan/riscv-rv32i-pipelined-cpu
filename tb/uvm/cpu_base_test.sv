@@ -33,6 +33,10 @@ class cpu_base_test extends uvm_test;
 			`uvm_error("CHECK", "core did not halt")
 		else if (vif.fault_cause != 4'h4)
 			`uvm_error("CHECK", $sformatf("expected ECALL halt (cause 0x4), got cause 0x%0h at pc 0x%08h", vif.fault_cause, vif.fault_pc))
+		
+		//monitor checking test cont
+		if (env.mon.count != retired) 
+			`uvm_error("CHECK", $sformatf("monitor saw %0d retirements, test counted %0d", env.mon.count, retired))
 	endfunction
 
 	//run phase
