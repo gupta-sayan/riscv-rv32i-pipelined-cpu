@@ -6,7 +6,10 @@ The existing benches under `tb/unit/` and `tb/integration/` are plain SystemVeri
 
 ## Structure
 
-![UVM environment: the IMEM and DMEM agents serve the core's fetches, loads and stores; the retirement monitor sends each retirement over an analysis port to the scoreboard, which checks it against the RV32I reference model](uvm_env.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="uvm_env_dark.svg">
+  <img alt="UVM environment: the IMEM and DMEM agents serve the core's fetches, loads and stores; the retirement monitor sends each retirement over an analysis port to the scoreboard, which checks it against the RV32I reference model" src="uvm_env.svg">
+</picture>
 
 The two agents serve the core's fetches, loads and stores. The monitor turns each retirement into a transaction, and the scoreboard checks it against the reference model. `tb_top` instantiates `rv32i_core_top` with `TRACE_EN=1` and `cpu_if`, whose clocking blocks (`imem_cb`, `dmem_cb`, `mon_cb`) give each component a fixed sampling point.
 
