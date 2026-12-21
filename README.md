@@ -10,12 +10,12 @@ The technology-independent RTL milestone was conditionally accepted on November 
 
 ### Pipeline overview
 
-```mermaid
-flowchart LR
-    IF["IF — fetch"] --> ID["ID — decode"] --> EX["EX — execute"] --> MEM["MEM — memory"] --> WB["WB — writeback"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline_overview_dark.svg">
+  <img alt="Five-stage RV32I pipeline: IF, ID, EX, MEM and WB, with EX/MEM and MEM/WB forwarding into EX, a WB-to-ID bypass, a taken-branch redirect from EX to IF costing two bubbles, and registered instruction and data memories" src="docs/images/pipeline_overview.svg">
+</picture>
 
-This is a conceptual stage sequence, not a cycle-accurate datapath drawing. Instruction and data memories have registered outputs, and actual control, forwarding and fault paths are shown in the [detailed diagram](docs/PIPELINE_DIAGRAM.md).
+This is a simplified overview, not a cycle-accurate datapath drawing. Instruction and data memories have registered outputs, and the full control, forwarding and fault paths are shown in the [detailed diagram](docs/PIPELINE_DIAGRAM.md).
 
 ### Key engineering challenges
 

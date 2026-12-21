@@ -21,14 +21,16 @@ flowchart LR
     IDEX["ID/EX: operands, controls, identity"]
     subgraph EX["EX — execute and accept memory"]
         FWD["forward_unit selectors / operand and store-data muxes"]
-        ALU["alu: result / effective address"]
+        ALU["alu: result"]
+        AGU["address adder: forwarded rs1 + immediate"]
         BR["branch_unit: compare and target"]
         LSU["lsu_ex: alignment, range, byte lanes"]
         RES["EX result: ALU result or jump PC+4"]
         FWD --> ALU
+        FWD --> AGU
         FWD --> BR
         FWD -->|"forwarded store data"| LSU
-        ALU -->|"effective address"| LSU
+        AGU -->|"effective address"| LSU
         ALU --> RES
     end
     EXMEM["EX/MEM: result, load metadata, transaction history"]
