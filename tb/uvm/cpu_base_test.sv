@@ -43,6 +43,7 @@ class cpu_base_test extends uvm_test;
 	task run_phase(uvm_phase phase);
 		phase.raise_objection(this);
 		start_sequences();
+		env.scb.load_image(env.imem_agt.drv.mem, env.dmem_agt.drv.mem);
 
 		vif.rst <= 1'b1;
 		repeat (5) @(posedge vif.clk);
