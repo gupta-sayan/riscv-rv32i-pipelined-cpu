@@ -293,6 +293,17 @@ The source-change JSON is selected unchanged and supports the R01/T01 technical 
 
 The source-change audit identifies R01/T01 exactly. The later review records the 34-positive/two-negative subset and four diagnostic replays; it does not claim a complete rerun.
 
+## 16. UVM testbench
+
+**Established:** a UVM 1.2 environment on the v2 RTL whose scoreboard checks every retirement and the final halt against an instruction-level reference model; 2 tests, 10 retirements, 0 mismatches; an injected model bug was detected.
+
+```text
+tb/uvm/                    (interface, agents, sequences, monitor, scoreboard, reference model, tests)
+tb/uvm/README.md           (structure, run commands, results)
+```
+
+**Status:** in progress. Two directed programs; constrained-random stimulus and coverage are not yet in place. Simulation logs are kept outside the repository.
+
 ## Key immutable identities
 
 | Record | SHA-256 |
