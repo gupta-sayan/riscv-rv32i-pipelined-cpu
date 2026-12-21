@@ -197,6 +197,19 @@ TIMING-V2 changes two RTL files and one unit bench. It was verified against the 
 
 `tb_pipeline_regs` now checks ID/EX payload only for valid slots (6,309,177 → 5,426,477 checks); see the change proposal. The accepted v1 source identities and the portable lint manifest are unchanged; the pinned runner rejects v2 sources by design.
 
+## UVM testbench
+
+A UVM 1.2 environment ([tb/uvm/README.md](../tb/uvm/README.md)) runs on the v2 RTL with `TRACE_EN=1` in Questa 2023.4. Reactive agents model the instruction and data memories; a monitor publishes every retirement; a scoreboard compares each one with `rv32i_model.sv`, a SystemVerilog port of the repository's Python reference model, and checks the final fault cause and PC.
+
+| Check | Result |
+|---|---|
+| `cpu_base_test` | 4 retirements, 0 mismatches; ECALL halt at 0x10 matches; `UVM_ERROR : 0` |
+| `cpu_loadstore_test` | 6 retirements, 0 mismatches; ECALL halt at 0x18 matches; stored word confirmed; `UVM_ERROR : 0` |
+| Injected model bug (ADD + 1), `cpu_base_test` | 4 of 4 retirements reported as mismatches; `UVM_ERROR : 4` |
+| `rv32i_model.sv` against the core, Verilator, outside UVM | 2 directed + 300 random programs matched; a broken shift caught in 39 of 50 programs |
+
+Scope: two directed programs. No RTL defect has been found by this environment, and no functional or code coverage is measured yet. Constrained-random stimulus, coverage and the riscv-arch-test suite are planned.
+
 ## Delivered evidence qualification
 
 The PRE-PUSH-008C functional derivative is **PARTIAL**: five legacy-fingerprint entries refer to two unavailable older RTL identities (`rtl/core/pc_fetch.sv` and `rtl/core/pipeline_regs.sv`). The 18 accepted design/bench hashes and all 80 replay records reconcile. Those missing older bytes are historical dependencies, not inputs required by the current-source procedures below.

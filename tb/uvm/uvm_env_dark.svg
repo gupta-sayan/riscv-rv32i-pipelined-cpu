@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" width="760" height="468" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="UVM environment: agents drive the core, a monitor observes it, a scoreboard checks it">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5A626C"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4493F8"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="468" rx="12" fill="#0D1117"/>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#E6EDF3">Agents drive the core, a monitor observes it, a scoreboard checks it</text>
+
+  <g fill="none" stroke="#5A626C" stroke-width="1.25">
+    <rect x="24" y="48" width="712" height="40" rx="8" fill="#1C2128"/>
+    <rect x="24" y="104" width="712" height="236" rx="8"/>
+    <rect x="40" y="140" width="300" height="84" rx="8"/>
+    <rect x="56" y="174" width="120" height="40" rx="8"/>
+    <rect x="204" y="174" width="120" height="40" rx="8"/>
+    <rect x="40" y="240" width="300" height="84" rx="8"/>
+    <rect x="56" y="274" width="120" height="40" rx="8"/>
+    <rect x="204" y="274" width="120" height="40" rx="8"/>
+    <rect x="576" y="140" width="144" height="88" rx="8"/>
+    <rect x="576" y="252" width="144" height="72" rx="8"/>
+    <rect x="200" y="388" width="360" height="56" rx="8"/>
+  </g>
+  <rect x="400" y="252" width="140" height="72" rx="8" fill="#4493F8" fill-opacity="0.18" stroke="#4493F8" stroke-width="2"/>
+
+  <g fill="none" stroke="#5A626C" stroke-width="1.25">
+    <path d="M176 194H204" marker-end="url(#a)"/>
+    <path d="M176 294H204" marker-end="url(#a)"/>
+    <path d="M324 194H360V388" marker-end="url(#a)"/>
+    <path d="M264 314V388" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M470 388V324" marker-end="url(#a)"/>
+    <path d="M648 252V228" marker-end="url(#a)"/>
+  </g>
+  <path d="M470 252V184H576" fill="none" stroke="#4493F8" stroke-width="1.5" marker-end="url(#b)"/>
+
+  <g fill="#E6EDF3">
+    <text x="40" y="73" font-weight="600">uvm_test_top: cpu_base_test / cpu_loadstore_test</text>
+    <text x="40" y="128" font-weight="600">cpu_env</text>
+    <text x="56" y="162" font-size="11.5" font-weight="600">imem_agt (instruction memory)</text>
+    <text x="56" y="262" font-size="11.5" font-weight="600">dmem_agt (data memory)</text>
+    <g text-anchor="middle">
+      <text x="116" y="198">sequencer</text>
+      <text x="264" y="198">driver</text>
+      <text x="116" y="298">sequencer</text>
+      <text x="264" y="298">driver</text>
+      <text x="470" y="276" font-weight="600">retire_monitor</text>
+      <text x="648" y="164" font-weight="600">cpu_scoreboard</text>
+      <text x="648" y="276" font-weight="600">rv32i_model</text>
+      <text x="380" y="412" font-weight="600">rv32i_core_top (DUT)</text>
+      <text x="523" y="176" font-size="11.5">analysis port</text>
+    </g>
+  </g>
+  <g fill="#9198A1" font-size="11.5">
+    <text x="440" y="73">starts sequences, checks the halt</text>
+    <g text-anchor="middle">
+      <text x="470" y="292">watches retire_*</text>
+      <text x="470" y="308">broadcasts items</text>
+      <text x="648" y="188">compares every</text>
+      <text x="648" y="206">retirement + halt</text>
+      <text x="648" y="292">steps each</text>
+      <text x="648" y="308">instruction</text>
+      <text x="380" y="430">pins reached through cpu_if clocking blocks</text>
+    </g>
+    <text x="366" y="366">fetches</text>
+    <text x="272" y="366">loads, stores</text>
+    <text x="476" y="366">retire_*</text>
+  </g>
+</svg>

@@ -4,18 +4,18 @@ A 32-bit, single-issue, in-order CPU implemented in **SystemVerilog**, with an *
 
 The design makes pipeline control explicit: newest-producer operand forwarding, WB-to-ID bypass, a one-bubble load-use interlock, EX-stage memory acceptance, and exactly two EX bubbles after a legal redirect. Ordered fail-stop control drains older work before halting and preserves an immutable fault record. Optional retirement tracing supports architectural checking.
 
-The technology-independent RTL milestone was conditionally accepted on November 5, 2026. Verification combines unit tests, full-core simulation, directed programs, an architectural reference model, executable assertions and deliberate negative controls. **On a Spartan-7 FPGA (out-of-context), the core meets timing at 80 MHz as accepted and at 93 MHz after two report-driven RTL fixes** ([timing analysis](docs/TIMING_ANALYSIS.md)). Board-level implementation and hardware testing are next.
+The technology-independent RTL milestone was conditionally accepted on November 5, 2026. Verification combines unit tests, full-core simulation, directed programs, an architectural reference model, executable assertions and deliberate negative controls. **On a Spartan-7 FPGA (out-of-context), the core meets timing at 80 MHz as accepted and at 93 MHz after two report-driven RTL fixes** ([timing analysis](docs/TIMING_ANALYSIS.md)). A **UVM 1.2 testbench** now checks every retired instruction against an independent reference model ([UVM testbench](tb/uvm/README.md)). Board-level implementation and hardware testing are next.
 
 **Start with the architecture:** [Pipeline diagram and control-flow details](docs/PIPELINE_DIAGRAM.md) · [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) · [FPGA timing analysis](docs/TIMING_ANALYSIS.md) · [Reproduce the results](docs/REPRODUCING.md) · [Verification status](docs/VERIFICATION_STATUS.md)
 
 ### Pipeline overview
 
-```mermaid
-flowchart LR
-    IF["IF — fetch"] --> ID["ID — decode"] --> EX["EX — execute"] --> MEM["MEM — memory"] --> WB["WB — writeback"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline_overview_dark.svg">
+  <img alt="Five-stage RV32I pipeline: IF, ID, EX, MEM and WB, with EX/MEM and MEM/WB forwarding into EX, a WB-to-ID bypass, a taken-branch redirect from EX to IF costing two bubbles, and registered instruction and data memories" src="docs/images/pipeline_overview.svg">
+</picture>
 
-This is a conceptual stage sequence, not a cycle-accurate datapath drawing. Instruction and data memories have registered outputs, and actual control, forwarding and fault paths are shown in the [detailed diagram](docs/PIPELINE_DIAGRAM.md).
+This is a simplified overview, not a cycle-accurate datapath drawing. Instruction and data memories have registered outputs, and the full control, forwarding and fault paths are shown in the [detailed diagram](docs/PIPELINE_DIAGRAM.md).
 
 ### Key engineering challenges
 
@@ -40,6 +40,7 @@ This is a conceptual stage sequence, not a cycle-accurate datapath drawing. Inst
 | Historical F01 lint | CLOSED by approved-warning inventory matching; native exits 1, warning counts 27/5/49/27 |
 | Generic Yosys synthesis | 8,407 cells (`TRACE_EN=0`); 8,799 cells (`TRACE_EN=1`) |
 | FPGA timing (Spartan-7 XC7S50, Vivado 2023.2, out-of-context) | **80 MHz** as accepted → **93 MHz** after [TIMING-V2](docs/CHANGE_PROPOSAL_TIMING_V2.md) (`TRACE_EN=0`); 71 → 83 MHz with trace; 1,460 LUTs, 356 FFs, 8 block RAMs |
+| UVM 1.2 testbench (Questa 2023.4) | 2 tests, 10 retirements checked against a reference-model scoreboard, 0 mismatches; an injected model bug was caught 4/4 |
 
 The 414 checks include repeated programs, assertion-wrapped replays and supplements; they are not 414 unique programs. Assertion evaluation is simulation evidence, not exhaustive formal verification or external ISA certification. Lint acceptance retains the warnings and requires complete diagnostic matching, not merely matching counts.
 
@@ -126,6 +127,17 @@ Details: [timing analysis](docs/TIMING_ANALYSIS.md), [change proposal](docs/CHAN
 
 No board-level implementation, hardware test, ASIC timing, post-synthesis simulation or netlist equivalence has been established.
 
+## UVM testbench
+
+A UVM 1.2 environment drives the v2 core through two reactive memory agents that match the RTL memories' timing. A passive monitor turns each retirement into a transaction, and a scoreboard checks it field by field against an RV32I reference model, then checks the final fault cause and PC. Tests choose only the program and their specific checks; the environment is shared.
+
+| Test | Retirements checked | Mismatches | Halt |
+|---|---:|---:|---|
+| `cpu_base_test` (ALU) | 4 | 0 | ECALL at 0x10, matches |
+| `cpu_loadstore_test` (loads, stores, byte lanes) | 6 | 0 | ECALL at 0x18, matches |
+
+With the model's ADD deliberately broken, the scoreboard reported 4 of 4 retirements as mismatches. Constrained-random programs, functional coverage and the riscv-arch-test suite are the next steps. Structure, commands and results: [tb/uvm/README.md](tb/uvm/README.md).
+
 ## Reproducibility and evidence
 
 The [reproduction guide](docs/REPRODUCING.md) documents saved-fixture replay, model anchors, unit entry points, expected-negative acceptance, portable lint and generic synthesis commands, including tool and output-isolation requirements. The direct command above exercises only the integration subset.
@@ -144,6 +156,7 @@ rtl/decode/       Instruction decode, immediates and register file
 rtl/memory/       Load/store checks, formatting and synchronous RAMs
 tb/unit/         Sixteen standalone module testbenches
 tb/integration/  Full-core testbench and external synchronous RAM instances
+tb/uvm/          UVM 1.2 environment: memory agents, retirement monitor, reference-model scoreboard
 docs/            Architecture, reproduction guide and qualified evidence
 ```
 
