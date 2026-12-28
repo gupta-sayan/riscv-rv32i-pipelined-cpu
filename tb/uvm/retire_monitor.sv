@@ -6,6 +6,7 @@ class retire_monitor extends uvm_monitor;
 	virtual cpu_if vif;
 	uvm_analysis_port #(retire_item) ap;
 	int unsigned count;
+	int unsigned cycle;
 
 	function new(string name, uvm_component parent);
 		super.new(name, parent);
@@ -21,6 +22,7 @@ class retire_monitor extends uvm_monitor;
 	task run_phase(uvm_phase phase);
 		forever begin
 			@(vif.mon_cb);
+			cycle++;
 
 			if (vif.mon_cb.retire_valid) begin
 				retire_item t= retire_item::type_id::create("t");
@@ -35,7 +37,8 @@ class retire_monitor extends uvm_monitor;
 				t.mem_wmask = vif.mon_cb.retire_mem_wmask;
 				t.mem_wdata = vif.mon_cb.retire_mem_wdata;
 				t.mem_rdata = vif.mon_cb.retire_mem_rdata;
-
+				
+				t.cycle = cycle;
 				count++;
 				`uvm_info("MON", t.convert2string(), UVM_MEDIUM)
 

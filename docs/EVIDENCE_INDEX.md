@@ -295,14 +295,14 @@ The source-change audit identifies R01/T01 exactly. The later review records the
 
 ## 16. UVM testbench
 
-**Established:** a UVM 1.2 environment on the v2 RTL whose scoreboard checks every retirement and the final halt against an instruction-level reference model; 2 tests, 10 retirements, 0 mismatches; an injected model bug was detected.
+**Established:** a UVM 1.2 environment on the v2 RTL whose scoreboard checks every retirement and the final halt against an instruction-level reference model; 2 directed tests and 100 constrained-random programs, 18,819 retirements, 0 mismatches; an injected model bug and an injected RTL forwarding bug were detected.
 
 ```text
 tb/uvm/                    (interface, agents, sequences, monitor, scoreboard, reference model, tests)
 tb/uvm/README.md           (structure, run commands, results)
 ```
 
-**Status:** in progress. Two directed programs; constrained-random stimulus and coverage are not yet in place. Simulation logs are kept outside the repository.
+**Status:** in progress. Directed and constrained-random stimulus are in place, with 100% functional coverage of the defined 108-bin model. Code coverage is not measured. Simulation logs are kept outside the repository.
 
 ## Key immutable identities
 

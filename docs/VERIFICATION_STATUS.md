@@ -205,10 +205,13 @@ A UVM 1.2 environment ([tb/uvm/README.md](../tb/uvm/README.md)) runs on the v2 R
 |---|---|
 | `cpu_base_test` | 4 retirements, 0 mismatches; ECALL halt at 0x10 matches; `UVM_ERROR : 0` |
 | `cpu_loadstore_test` | 6 retirements, 0 mismatches; ECALL halt at 0x18 matches; stored word confirmed; `UVM_ERROR : 0` |
+| `cpu_random_test`, seeds 1–100 | 18,809 retirements, 0 mismatches; 100 of 100 runs with `UVM_ERROR : 0` |
+| Functional coverage, seeds 1–100 merged | 100%: 108 of 108 bins in 5 covergroups; the load-use `illegal_bins` was never hit |
 | Injected model bug (ADD + 1), `cpu_base_test` | 4 of 4 retirements reported as mismatches; `UVM_ERROR : 4` |
+| Injected RTL bug (MEM/WB forwarding to operand B disabled, in a copy) | Both directed tests pass; `cpu_random_test` seed 1 reports 19 mismatches in 191 retirements (run before AUIPC, JALR, FENCE and random endings were added) |
 | `rv32i_model.sv` against the core, Verilator, outside UVM | 2 directed + 300 random programs matched; a broken shift caught in 39 of 50 programs |
 
-Scope: two directed programs. No RTL defect has been found by this environment, and no functional or code coverage is measured yet. Constrained-random stimulus, coverage and the riscv-arch-test suite are planned.
+Scope: two directed programs and constrained-random programs that use every RV32I instruction type and end in each of the nine fault causes. 100% functional coverage means every bin of the defined model was hit; it is not a proof of correctness. Code coverage has not been measured, and no defect in the unmodified RTL has been found by this environment. The riscv-arch-test suite is planned.
 
 ## Delivered evidence qualification
 

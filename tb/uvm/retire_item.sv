@@ -7,6 +7,7 @@ class retire_item extends uvm_sequence_item;
 	bit rd_we;
 	bit [4:0] rd;
 	bit [31:0] rd_data;
+	int unsigned cycle;
 	bit mem_valid;
 	bit mem_write;
 	bit [31:0] mem_addr;
