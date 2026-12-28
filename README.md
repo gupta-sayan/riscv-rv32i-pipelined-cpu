@@ -137,7 +137,7 @@ A UVM 1.2 environment drives the v2 core through two reactive memory agents that
 | `cpu_loadstore_test` (loads, stores, byte lanes) | 6 | 0 | ECALL at 0x18, matches |
 | `cpu_random_test` (100 seeds) | 18,809 | 0 | All 9 fault causes, matches in every run |
 
-Two deliberate faults show the environment can fail. With the model's ADD broken, the scoreboard reported 4 of 4 retirements as mismatches. With one forwarding path disabled in a copy of the RTL, both directed UVM tests still passed, while the random test reported 19 mismatches in 191 retirements. Merged over the 100 seeds, functional coverage is 100% of a 108-bin model covering instruction types, forwarding paths, branch outcomes, memory lanes and fault causes. The riscv-arch-test suite is the next step. Structure, commands and results: [tb/uvm/README.md](tb/uvm/README.md).
+Two deliberate faults show the environment can fail. With the model's ADD broken, the scoreboard reported 4 of 4 retirements as mismatches. With one forwarding path disabled in a copy of the RTL, both directed UVM tests still passed, while the random test reported 19 mismatches in 191 retirements. Merged over the 100 seeds, functional coverage is 100% of a 108-bin model covering instruction types, forwarding paths, branch outcomes, memory lanes and fault causes. Structure, commands and results: [tb/uvm/README.md](tb/uvm/README.md).
 
 ## Reproducibility and evidence
 
