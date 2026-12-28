@@ -6,6 +6,7 @@ class cpu_env extends uvm_env;
 	dmem_agent dmem_agt;
 	retire_monitor mon;
 	cpu_scoreboard scb;
+	cpu_coverage cov;
 
 	function new(string name, uvm_component parent);
 		super.new(name, parent);
@@ -18,6 +19,7 @@ class cpu_env extends uvm_env;
 		dmem_agt = dmem_agent::type_id::create("dmem_agt", this);
 		mon = retire_monitor::type_id::create("mon", this);
 		scb = cpu_scoreboard::type_id::create("scb", this);
+		cov = cpu_coverage::type_id::create("cov", this);
 		if(!uvm_config_db#(virtual cpu_if)::get(this, "", "vif", vif))
 			`uvm_fatal("NOVIF", "cpu_if not found in config_db")
 	endfunction
@@ -26,5 +28,6 @@ class cpu_env extends uvm_env;
 	function void connect_phase(uvm_phase phase);
 		super.connect_phase(phase);
 		mon.ap.connect(scb.imp);
+		mon.ap.connect(cov.analysis_export);
 	endfunction
 endclass

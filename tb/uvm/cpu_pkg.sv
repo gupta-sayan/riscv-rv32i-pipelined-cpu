@@ -17,6 +17,7 @@ package cpu_pkg;
 	`include "dmem_agent.sv"
 	`include "retire_monitor.sv"
 	`include "cpu_scoreboard.sv"
+	`include "cpu_coverage.sv"
 	`include "cpu_env.sv"
 	`include "cpu_base_test.sv"
 	`include "cpu_loadstore_test.sv"
