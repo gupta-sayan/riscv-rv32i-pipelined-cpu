@@ -4,7 +4,7 @@
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6FDB"/></marker>
   </defs>
   <rect x="0" y="0" width="760" height="468" rx="12" fill="#FFFFFF"/>
-  <text x="24" y="30" font-size="15" font-weight="600" fill="#1F1F1D">Agents drive the core, a monitor observes it, a scoreboard checks it</text>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#1F1F1D">Agents drive the core, a monitor observes it, a scoreboard checks it, coverage measures it</text>
 
   <g fill="none" stroke="#9C9A92" stroke-width="1.25">
     <rect x="24" y="48" width="712" height="40" rx="8" fill="#F1EFE8"/>
@@ -32,7 +32,7 @@
   <path d="M470 252V184H576" fill="none" stroke="#2F6FDB" stroke-width="1.5" marker-end="url(#b)"/>
 
   <g fill="#1F1F1D">
-    <text x="40" y="73" font-weight="600">uvm_test_top: cpu_base_test / cpu_loadstore_test</text>
+    <text x="40" y="73" font-weight="600">uvm_test_top: cpu_base_test / cpu_loadstore_test / cpu_random_test</text>
     <text x="40" y="128" font-weight="600">cpu_env</text>
     <text x="56" y="162" font-size="11.5" font-weight="600">imem_agt (instruction memory)</text>
     <text x="56" y="262" font-size="11.5" font-weight="600">dmem_agt (data memory)</text>
@@ -49,7 +49,7 @@
     </g>
   </g>
   <g fill="#5F5E5A" font-size="11.5">
-    <text x="440" y="73">starts sequences, checks the halt</text>
+    <text x="520" y="73">starts sequences, checks the halt</text>
     <g text-anchor="middle">
       <text x="470" y="292">watches retire_*</text>
       <text x="470" y="308">broadcasts items</text>
@@ -63,4 +63,8 @@
     <text x="272" y="366">loads, stores</text>
     <text x="476" y="366">retire_*</text>
   </g>
+  <rect x="400" y="114" width="140" height="44" rx="8" fill="none" stroke="#9C9A92" stroke-width="1.25"/>
+  <path d="M470 184V158" fill="none" stroke="#2F6FDB" stroke-width="1.5" marker-end="url(#b)"/>
+  <text x="470" y="133" text-anchor="middle" font-weight="600" fill="#1F1F1D">cpu_coverage</text>
+  <text x="470" y="149" text-anchor="middle" font-size="11.5" fill="#5F5E5A">108 functional bins</text>
 </svg>

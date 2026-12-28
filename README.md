@@ -40,7 +40,7 @@ This is a simplified overview, not a cycle-accurate datapath drawing. Instructio
 | Historical F01 lint | CLOSED by approved-warning inventory matching; native exits 1, warning counts 27/5/49/27 |
 | Generic Yosys synthesis | 8,407 cells (`TRACE_EN=0`); 8,799 cells (`TRACE_EN=1`) |
 | FPGA timing (Spartan-7 XC7S50, Vivado 2023.2, out-of-context) | **80 MHz** as accepted → **93 MHz** after [TIMING-V2](docs/CHANGE_PROPOSAL_TIMING_V2.md) (`TRACE_EN=0`); 71 → 83 MHz with trace; 1,460 LUTs, 356 FFs, 8 block RAMs |
-| UVM 1.2 testbench (Questa 2023.4) | 2 tests, 10 retirements checked against a reference-model scoreboard, 0 mismatches; an injected model bug was caught 4/4 |
+| UVM 1.2 testbench (Questa 2023.4) | 100 constrained-random programs, 18,809 retirements checked against a reference-model scoreboard, 0 mismatches; 100% functional coverage (108 of 108 bins); an injected forwarding bug that both directed UVM tests miss was caught |
 
 The 414 checks include repeated programs, assertion-wrapped replays and supplements; they are not 414 unique programs. Assertion evaluation is simulation evidence, not exhaustive formal verification or external ISA certification. Lint acceptance retains the warnings and requires complete diagnostic matching, not merely matching counts.
 
@@ -135,8 +135,9 @@ A UVM 1.2 environment drives the v2 core through two reactive memory agents that
 |---|---:|---:|---|
 | `cpu_base_test` (ALU) | 4 | 0 | ECALL at 0x10, matches |
 | `cpu_loadstore_test` (loads, stores, byte lanes) | 6 | 0 | ECALL at 0x18, matches |
+| `cpu_random_test` (100 seeds) | 18,809 | 0 | All 9 fault causes, matches in every run |
 
-With the model's ADD deliberately broken, the scoreboard reported 4 of 4 retirements as mismatches. Constrained-random programs, functional coverage and the riscv-arch-test suite are the next steps. Structure, commands and results: [tb/uvm/README.md](tb/uvm/README.md).
+Two deliberate faults show the environment can fail. With the model's ADD broken, the scoreboard reported 4 of 4 retirements as mismatches. With one forwarding path disabled in a copy of the RTL, both directed UVM tests still passed, while the random test reported 19 mismatches in 191 retirements. Merged over the 100 seeds, functional coverage is 100% of a 108-bin model covering instruction types, forwarding paths, branch outcomes, memory lanes and fault causes. The riscv-arch-test suite is the next step. Structure, commands and results: [tb/uvm/README.md](tb/uvm/README.md).
 
 ## Reproducibility and evidence
 
