@@ -108,11 +108,3 @@ A passing run ends with `[SCB] checked N retirements, 0 mismatches`, `[SCB] halt
 **Coverage closure.** The first version of the random program reached 80.72% (97 of 108 bins) after 100 seeds. The 11 empty bins were AUIPC, JALR, FENCE and every fault cause except ECALL, which its constraints could not produce, so more seeds would not have helped. Extending the constraints and the program ending closed all 108 bins.
 
 The model was also cross-checked against the core outside UVM, with Verilator, on 2 directed and 300 random programs of about 245 instructions each covering all five terminal events; all matched, and a deliberately broken shift was caught in 39 of 50 programs.
-
-## Scope and next steps
-
-Two directed tests and constrained-random programs drive the environment today. Functional coverage is 100% of the model defined in `cpu_coverage.sv`, which is not a proof of correctness. Code coverage is not measured, and no defect in the unmodified RTL has been found.
-
-| Step | Work |
-|---|---|
-| 3.7 | riscv-arch-test RV32I compliance suite through the same environment |
